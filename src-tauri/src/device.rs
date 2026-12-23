@@ -172,7 +172,14 @@ pub async fn cancel_pairing(cancel_state: State<'_, PairingCancelToken>) -> Resu
 }
 
 pub async fn get_usbmuxd() -> Result<UsbmuxdConnection, AppError> {
-    UsbmuxdConnection::default()
+    UsbmuxdAddr::from_env_var()
+        .map_err(|e| {
+            AppError::Usbmuxd(
+                "Invalid usbmuxd address from environment".into(),
+                e.to_string(),
+            )
+        })?
+        .connect(0)
         .await
         .map_err(|e| AppError::Usbmuxd("Failed to connect to usbmuxd".into(), e.to_string()))
 }
