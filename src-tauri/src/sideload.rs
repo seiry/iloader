@@ -110,12 +110,12 @@ pub async fn install_sidestore_operation(
         if nightly {
             (
                 "LiveContainerSideStore-Nightly.ipa",
-                "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer+SideStore.ipa",
+                "https://github.com/seiry/LiveContainer/releases/latest/download/LiveContainer+SideStore.ipa",
             )
         } else {
             (
                 "LiveContainerSideStore.ipa",
-                "https://github.com/LiveContainer/LiveContainer/releases/latest/download/LiveContainer+SideStore.ipa",
+                "https://github.com/seiry/LiveContainer/releases/latest/download/LiveContainer+SideStore.ipa",
             )
         }
     } else if nightly {
